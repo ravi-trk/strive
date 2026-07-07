@@ -1,0 +1,31 @@
+{
+  "name": "strive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "STRIVE — Ravi's personal goal-tracking system. Remove decisions, don't add discipline.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "next": "14.2.35",
+    "nodemailer": "^6.9.16",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/nodemailer": "^6.4.17",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "playwright-core": "^1.61.1",
+    "sharp": "^0.33.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

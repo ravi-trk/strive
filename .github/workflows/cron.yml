@@ -1,0 +1,32 @@
+# STRIVE's alarm clock. GitHub runs this on a schedule and pokes the app's
+# /api/cron/tick endpoint; the app itself decides what (if anything) to send.
+# Sends are idempotent, so extra or late pokes are always harmless.
+#
+# GitHub cron is UTC. IST = UTC + 5:30, so ":30 UTC" = "on the hour IST".
+# Free-tier note: a private repo gets 2,000 free Actions minutes/month.
+# This schedule uses well under 700 — but if you ever add heavy workflows,
+# keep an eye on Settings -> Billing in GitHub.
+
+name: strive-cron
+
+on:
+  schedule:
+    # Exact default email times (UTC):
+    - cron: '0 3 * * 6,0'    # 08:30 IST Sat+Sun — swim reminder
+    - cron: '30 3 * * 6'     # 09:00 IST Sat     — monthly (first-Saturday check)
+    - cron: '30 12 * * 5'    # 18:00 IST Fri     — Stock Day eve check
+    - cron: '0 13 * * 0'     # 18:30 IST Sun     — weekly digest
+    - cron: '30 15 * * *'    # 21:00 IST daily   — evening nudge
+    # Hourly sweep 07:00-23:00 IST: catches missed runs and custom times.
+    - cron: '30 1-17 * * *'
+  workflow_dispatch: {} # lets you press "Run workflow" by hand to test
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Poke STRIVE
+        run: |
+          curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "${{ secrets.APP_URL }}/api/cron/tick"

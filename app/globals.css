@@ -1,0 +1,385 @@
+:root {
+  --bg: #0f1117;
+  --card: #1a1d29;
+  --card2: #242838;
+  --text: #e8eaf2;
+  --muted: #8b8fa3;
+  --faint: #5a5e70;
+  --accent: #6d5ef2;
+  --accent-soft: rgba(109, 94, 242, 0.16);
+  --good: #4ade80;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100dvh;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px 8px;
+}
+
+h1 {
+  font-size: 22px;
+  margin: 4px 0 16px;
+}
+
+h2 {
+  font-size: 15px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 24px 0 10px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.brand {
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 2px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.faint {
+  color: var(--faint);
+}
+
+/* --- Buttons: big, thumbable, half-asleep-proof ------------------------- */
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  background: var(--accent);
+  color: #fff;
+  padding: 14px 20px;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn.secondary {
+  background: var(--card2);
+  color: var(--text);
+}
+
+.btn.danger-ghost {
+  background: transparent;
+  color: var(--bad);
+  min-height: 44px;
+}
+
+/* --- Habit tiles --------------------------------------------------------- */
+
+.habit-tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 76px;
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  text-align: left;
+  font-size: 17px;
+  border: 2px solid transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.habit-tile.done {
+  border-color: var(--good);
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.habit-tile.rest {
+  opacity: 0.45;
+}
+
+.habit-tile .check {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: transparent;
+}
+
+.habit-tile.done .check {
+  background: var(--good);
+  border-color: var(--good);
+  color: #0f1117;
+}
+
+.habit-tile .sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.habit-tile .streak {
+  margin-left: auto;
+  text-align: right;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* --- Score rows ----------------------------------------------------------- */
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--card2);
+}
+
+.score-row:last-child {
+  border-bottom: none;
+}
+
+.score-row .name {
+  width: 84px;
+  font-size: 15px;
+}
+
+.score-row .val {
+  font-size: 20px;
+  font-weight: 700;
+  width: 34px;
+  text-align: center;
+}
+
+.stepper {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+  background: var(--card2);
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.delta-up {
+  color: var(--good);
+  font-size: 13px;
+}
+.delta-down {
+  color: var(--muted);
+  font-size: 13px;
+}
+.flagged {
+  color: var(--warn);
+}
+
+/* --- Checklists ------------------------------------------------------------ */
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  background: none;
+  color: var(--text);
+  font-size: 16px;
+  text-align: left;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--card2);
+}
+
+.check-row:last-child {
+  border-bottom: none;
+}
+
+.check-row .box {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 8px;
+  border: 2px solid var(--faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: 16px;
+}
+
+.check-row.done .box {
+  background: var(--good);
+  border-color: var(--good);
+  color: #0f1117;
+}
+
+.check-row.done .label {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* --- Progress bars ---------------------------------------------------------- */
+
+.progress {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--card2);
+  overflow: hidden;
+  margin: 8px 0 4px;
+}
+
+.progress > div {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+/* --- Bottom tab bar ----------------------------------------------------------- */
+
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  background: rgba(15, 17, 23, 0.92);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--card2);
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  z-index: 10;
+}
+
+.tabbar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--faint);
+  font-size: 11px;
+  min-width: 64px;
+  padding: 4px 0;
+}
+
+.tabbar a.active {
+  color: var(--accent);
+}
+
+.tabbar .ico {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* --- Forms ------------------------------------------------------------------- */
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 16px;
+  background: var(--card2);
+  border: 1px solid var(--faint);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 12px;
+  width: 100%;
+}
+
+input[type='time'] {
+  width: auto;
+}
+
+.pin-input {
+  font-size: 28px;
+  letter-spacing: 12px;
+  text-align: center;
+}
+
+.banner {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.flag-banner {
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: var(--warn);
+}
+
+.sparkline {
+  display: block;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.spread {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
